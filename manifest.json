@@ -1,0 +1,20 @@
+{
+  "name": "continuous-relearning-orchestrator",
+  "version": "1.0.0",
+  "description": "Source-anchored iterative technical mastery workflow and templates",
+  "license": "UNLICENSED",
+  "status": "prompt-and-template package; no automated repository ingestion or execution engine included",
+  "contents": [
+    "README.md",
+    "examples/ILLUSTRATIVE_ONLY.md",
+    "prompts/CRO_CYCLE_PROMPT.md",
+    "prompts/CRO_SYSTEM_PROMPT.md",
+    "schemas/cycle.schema.json",
+    "schemas/mastery.schema.json",
+    "templates/cycle_report.md",
+    "templates/experiment_record.md",
+    "templates/mastery_ledger.md",
+    "templates/source_ledger.md",
+    "manifest.json"
+  ]
+}

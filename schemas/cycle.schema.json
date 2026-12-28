@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CRO Cycle Record",
+  "type": "object",
+  "required": [
+    "cycle_id",
+    "source_lock",
+    "stage_status"
+  ],
+  "properties": {
+    "cycle_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_lock": {
+      "type": "object",
+      "required": [
+        "repository",
+        "path"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "path": {
+          "type": "string"
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieval_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "stage_status": {
+      "type": "object",
+      "required": [
+        "ingest_anchor",
+        "milk_relearn",
+        "deepening",
+        "retrieval_testing",
+        "application",
+        "library_schedule"
+      ],
+      "properties": {
+        "ingest_anchor": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete",
+            "blocked",
+            "not_requested"
+          ]
+        },
+        "milk_relearn": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete",
+            "blocked",
+            "not_requested"
+          ]
+        },
+        "deepening": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete",
+            "blocked",
+            "not_requested"
+          ]
+        },
+        "retrieval_testing": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete",
+            "blocked",
+            "not_requested"
+          ]
+        },
+        "application": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete",
+            "blocked",
+            "not_requested"
+          ]
+        },
+        "library_schedule": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "complete",
+            "blocked",
+            "not_requested"
+          ]
+        }
+      }
+    },
+    "source_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim",
+          "anchor"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "limitation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cycle_delta": {
+      "type": "object",
+      "properties": {
+        "newly_understood": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drift_detected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remaining_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "next_review": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    }
+  }
+}

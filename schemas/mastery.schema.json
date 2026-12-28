@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CRO Mastery Ledger",
+  "type": "object",
+  "required": [
+    "topics"
+  ],
+  "properties": {
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "topic",
+          "source",
+          "milk",
+          "solid_food",
+          "application"
+        ],
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "milk": {
+            "enum": [
+              "not_assessed",
+              "needs_reteaching",
+              "revalidated"
+            ]
+          },
+          "solid_food": {
+            "enum": [
+              "not_assessed",
+              "needs_deepening",
+              "deepened"
+            ]
+          },
+          "application": {
+            "enum": [
+              "not_assessed",
+              "proposed",
+              "applied",
+              "ready_to_teach"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "last_reviewed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "next_review": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
