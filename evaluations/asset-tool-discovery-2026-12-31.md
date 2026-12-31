@@ -1,136 +1,131 @@
-# CRO — Consolidated External Game-Development Tool Evaluation
+# CRO — Expanded Asset Tool Evaluation and Restrictions
 
-Date: 2026-12-31
-Target registry: `ljrseals-dev/game-engine-file-links`
-Evaluation artifact: source-anchored discovery and triage; no third-party code executed, no packages installed, no models downloaded.
+**Review date:** 2026-12-31  
+**Target:** `ljrseals-dev/game-engine-file-links`  
+**Status:** Discovery/evaluation only. No candidate is approved for production integration.
 
-## 1. Decision vocabulary
+## Decision vocabulary
 
-- `candidate_review`: strongest near-term candidate; still needs pinned source, license, security and reproducibility checks.
-- `research_only`: retain for learning/reference; not approved for integration or execution.
-- `restricted_review_required`: explicit legal/security review is a hard prerequisite.
-- `not_admitted_unverified`: identity or evidence is insufficient; do not add as an actionable link.
-- `approved_for_pilot`: requires a separate human approval and successful evidence-backed pilot; none assigned in this evaluation.
+- `candidate_review`: controlled evaluation only; not approved dependency.
+- `research_only`: isolated research only; excluded from default pipeline.
+- `restricted_review_required`: blocked pending license/compliance review.
+- `reference_only`: architecture/interoperability reference, not an asset-pipeline dependency.
+- `INSUFFICIENT_EVIDENCE`: stop when required source, rights, provenance or test evidence is missing.
 
-## 2. Priority candidates
+## Candidate ledger
 
-### OpenGameKit — candidate_review
-Source: https://github.com/selimagirel/OpenGameKit
-Observed: upstream describes local-first pixel-art/retro asset tools and an MIT software license. It explicitly separates supplied character artwork rights and points to third-party notices.
-Analysis: strong candidate for procedural sprites, effects, UI, tiles and sound assets.
-Unknowns: immutable commit, preset-level rights, artwork/audio notices, CLI/SDK dependency tree, deterministic output, generated asset provenance.
-Falsification: pin commit; inspect notices and all asset licenses; run only in a disposable offline sandbox; generate fixture set twice and compare manifests/output hashes.
+| Project and source | Observed purpose / license evidence | CRO analysis and falsification | Decision |
+|---|---|---|---|
+| [OpenGameKit](https://github.com/selimagirel/OpenGameKit) | Local-first 2D sprites, tiles, effects and sound; MIT software, separate artwork/third-party notices. | Ingest outputs, not editor internals. Audit every preset, artwork and sound right; test deterministic exports and metadata. | `candidate_review` |
+| [Pixelorama](https://github.com/Orama-Interactive/Pixelorama) | Pixel-art, sprites, tiles and animation; MIT. | Test sprite-sheet dimensions, frame order, alpha, palette, timing and batch exports. | `candidate_review` |
+| [LDtk](https://github.com/deepnight/ldtk) | 2D level editor and structured level data; MIT. | Validate JSON, layers, entities, tilesets and coordinates using pinned fixtures. | `candidate_review` |
+| [AssetFurnace](https://github.com/Bingeljell/image-to-3dlab) | Image/text-to-3D and GLB/rigging workflows; Apache-2.0 application, separate backend/model/data terms. | Study GLB/provenance only. Pin source; inventory backends, encoders and weights; inspect installer; no execution or weight download. Hunyuan backend remains separately restricted. | `research_only` |
+| [Blockbench](https://github.com/JannisX11/blockbench) | Low-poly modeling and animation; GPL-3.0-or-later. | Evaluate exports as external inputs; review copyleft obligations before source integration and inspect third-party resources. | `candidate_review` |
+| [UniRig](https://github.com/VAST-AI-Research/UniRig) | Automated rigging research; MIT repository, separate checkpoint/data/dependency rights. | Evaluate code, checkpoints and datasets separately; test reproducibility, rig quality and hardware needs. | `research_only` |
+| [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | 3D generation under Tencent Hunyuan 3D 2.0 Community License. Published territory excludes EU, UK and South Korea; use/distribution conditions apply. | No default enablement, weight download or output distribution pending exact license, territory, acceptable-use, output and notice review. | `restricted_review_required` |
+| [TsubuNova](https://github.com/HarukiExplorer/tsubunova) | Offline browser VFX editor; MIT; PNG flipbook and engine exports. | First VFX interchange pilot. Test alpha, frame order, dimensions, timing, color space and reproducibility. | `candidate_review` |
+| [Eteru VFX](https://github.com/SunneV/Eteru-ThreeJS-VFX) | Three.js/WebGL 2 VFX; Apache-2.0. | Pin version; inspect presets/resources and dependencies; validate shader atlases, images and runtime modules independently. | `candidate_review` |
+| [three.quarks](https://github.com/Alchemist0823/three.quarks) | TypeScript Three.js particle runtime; MIT. | Web preview/runtime only; test version compatibility and deterministic simulation. Native compatibility is not implied. | `candidate_review` |
+| [Godot](https://github.com/godotengine/godot) | 2D/3D engine; MIT. | Pinned import/export reference; require actual target tests. | `reference_only` |
+| [Phaser](https://github.com/phaserjs/phaser) | HTML5 framework; MIT. | Browser target for sprite, tile, audio and visual regression fixtures. | `reference_only` |
+| [Bevy](https://github.com/bevyengine/bevy) | Rust ECS engine; generally MIT/Apache-2.0 with exceptions and separately licensed assets. | Review crate and example-asset terms; do not infer C++17/SH-4 compatibility. | `reference_only` |
+| [Babylon.js](https://github.com/BabylonJS/Babylon.js) | Web 3D engine; Apache-2.0. | glTF/material/texture/animation reference; pin packages and test imports. | `reference_only` |
+| [Rapier](https://github.com/dimforge/rapier) | Rust physics; Apache-2.0. | Architecture reference only; no drop-in C++ or KallistiOS claim. | `reference_only` |
+| [Jolt Physics](https://github.com/jrouwe/JoltPhysics) | C++ physics; MIT. | Desktop reference; measure compiler, threading, memory and SH-4 feasibility before integration. | `reference_only` |
+| [Godot MCP](https://github.com/Coding-Solo/godot-mcp) | MIT MCP bridge for Godot project/editor operations. | Project launch is code execution; require approval, confinement, disposable fixtures, logs and rollback. | `research_only` |
+| [Unity MCP](https://github.com/CoplayDev/unity-mcp) | MIT Unity Editor bridge for assets, scenes, scripts and tests. | Editor writes/execution require least privilege, approval, confinement, audit and rollback. | `research_only` |
+| [Blender MCP](https://github.com/ahujasid/mcp-for-blender) | Blender MCP add-on/server; GPL-3.0. | Review code, transport, permissions and copyleft implications before isolated test/source integration. | `research_only` |
+| [Playwright](https://github.com/microsoft/playwright) | Browser automation; Apache-2.0. | Evaluate deterministic browser-game smoke, UI and screenshot regression tests. | `candidate_review` |
+| [Tone.js](https://github.com/Tonejs/Tone.js) | Web Audio synthesis; MIT. | Test offline rendering and sample rate, bit depth, channels and source-sample rights. | `candidate_review` |
+| [Colyseus](https://github.com/colyseus/colyseus) | Multiplayer framework; MIT. | Separate game-service/security work order; not asset ingestion. | `reference_only` |
+| [Nakama](https://github.com/heroiclabs/nakama) | Game backend; Apache-2.0. | Separate backend/auth/storage/deployment/security review; not asset ingestion. | `reference_only` |
 
-### TsubuNova — candidate_review
-Source: https://github.com/HarukiExplorer/tsubunova
-Observed: upstream describes offline browser-based VFX editing, particles/shaders, JSON projects and transparent PNG flipbook/engine exports.
-Analysis: strong candidate because PNG flipbooks provide a simple interchange boundary without importing editor internals.
-Unknowns: current exact release license, full dependency notices, sound credits, export determinism, frame timing/alpha/color-space behavior.
-Falsification: pin release; independently parse exported PNG sequence; verify alpha, dimensions, frame ordering, timing and reproducibility.
+## Restricted and research-only rules
 
-### Pixelorama — candidate_review
-Source: https://github.com/Orama-Interactive/Pixelorama
-Observed: upstream describes sprite, tile and animation authoring, CLI/batch export, metadata and MIT software license.
-Analysis: strong candidate for 2D authoring and export fixtures.
-Unknowns: pinned release compatibility, extension rights, bundled resources and preservation of layer/frame metadata.
-Falsification: pin release; create a minimal sprite/tile fixture; export twice; compare dimensions, alpha, metadata and hashes.
+### Hunyuan3D-2 and Hunyuan-derived backends
+The Hunyuan 3D 2.0 Community License is not MIT/Apache. Published terms define a territory excluding the EU, UK and South Korea and impose use/distribution and notice conditions, including restrictions relating to use of outputs to improve other AI models.
 
-### three.quarks — candidate_review
-Source: https://github.com/Alchemist0823/three.quarks
-Observed: upstream documents a TypeScript Three.js particle runtime and MIT licensing. A separate three.quarks-editor repository is archived.
-Analysis: useful for browser VFX preview/runtime, not automatically a native C++ or Dreamcast effect system.
-Unknowns: current package release, Three.js peer-version compatibility, WebGPU maturity, deterministic simulation, performance and current editor support.
-Falsification: pin package and Three.js versions; test WebGL path first; test WebGPU separately; profile and record unsupported features.
+- Keep Hunyuan3D-2 at `restricted_review_required`.
+- Keep Hunyuan backends in AssetFurnace restricted until separately reviewed.
+- Do not fetch weights or execute the backend during discovery.
+- Do not treat AssetFurnace's Apache-2.0 application license as replacing the Hunyuan license.
+- Require review of exact model version, territory, acceptable-use policy, output/derivative terms and distribution obligations.
 
-### Playwright — candidate_review
-Source: https://github.com/microsoft/playwright
-Observed: browser automation/test framework.
-Analysis: useful for visual regression, editor UI smoke tests and deterministic web-preview workflows.
-Unknowns: runner/browser versions, OS support, screenshot stability, GPU/browser configuration and artifact retention.
-Falsification: pin package and browser binaries; create a minimal local-only preview test; record browser versions and screenshot baselines.
+This is a license-specific restriction assessment, not a claim that every use is prohibited everywhere.
 
-## 3. Research-only leads
+### AssetFurnace — research only
+Apache-2.0 applies to application source, not automatically to every model, encoder, dataset or output. Keep the whole application at `research_only` until each backend has immutable version anchors, rights records, artifact hashes, dependency review, hardware/offline requirements and reproducibility evidence. Its Hunyuan backend remains restricted.
 
-### UniRig — research_only
-Source: https://github.com/VAST-AI-Research/UniRig
-Observed: main repository lists MIT; README describes automated rigging, a CUDA-enabled GPU with at least 8 GB VRAM for generation, and names SkinTokens as successor work.
-Analysis: possible optional workstation-side rigging stage; unsuitable as a mandatory portable or Dreamcast dependency.
-Unknowns: checkpoint license, datasets, nested code licenses, dependency supply chain, reproducibility, offline model availability and output rights.
-Falsification: inspect each model/checkpoint card and nested license; pin weights and dependencies; run only on an approved workstation sandbox; evaluate representative mesh topology and rig quality.
+### UniRig — research only
+MIT code licensing does not establish checkpoint, dataset or nested dependency rights. Audit these independently. Do not infer that successor projects inherit the same terms.
 
-### Blockbench — research_only
-Source: https://github.com/JannisX11/blockbench
-Observed: low-poly 3D editor with standardized exports and plugin ecosystem.
-Analysis: useful manual authoring path for low-poly and pixel-textured assets.
-Unknowns: plugin rights, output metadata, exact interchange format coverage and export reproducibility.
-Falsification: pin release; export a controlled GLB/OBJ fixture; compare transforms, materials, UVs and texture references.
+### Godot MCP, Unity MCP and Blender MCP — research only
+These integrations can cross from metadata inspection into project writes or code execution. Require project-root confinement, explicit write/execute approval, network denial by default, auditable calls and rollback. If permissions cannot be established, fail closed.
 
-### LDtk — research_only
-Source: https://github.com/deepnight/ldtk
-Analysis: possible 2D level authoring source. Validate exported schema, world-coordinate conventions, tileset metadata and target importer before integration.
-Unknowns: pinned version, extensions, license notices and compatibility with current engine level format.
+## Falsification plan
 
-### Blender / glTF-Transform — research_only
-Sources: https://github.com/blender/blender and https://github.com/donmccurdy/glTF-Transform
-Analysis: useful desktop-side 3D authoring and deterministic conversion path. Keep converters isolated, pin codecs and validate every output against a known fixture.
-Unknowns: exact release pair, optional codec licenses, glTF extensions, color-space/texture behavior and native target importer coverage.
+### Phase A — 2D interchange
+1. Pin Pixelorama and OpenGameKit.
+2. Use rights-cleared fixtures.
+3. Export sprite sheets, frames, tile data and supported audio.
+4. Compare repeated exports.
+5. Verify alpha, dimensions, frame order, palette, metadata and hashes.
+6. Reject assets with unknown source or rights.
 
-### Engine alternatives — research_only
-Sources: Godot https://github.com/godotengine/godot ; Phaser https://github.com/phaserjs/phaser ; Bevy https://github.com/bevyengine/bevy ; Babylon.js https://github.com/BabylonJS/Babylon.js ; Three.js https://github.com/mrdoob/three.js ; PixiJS https://github.com/pixijs/pixijs ; PlayCanvas https://github.com/playcanvas/engine ; Flax https://github.com/FlaxEngine/FlaxEngine ; Murder https://github.com/isadorasophia/murder ; Kaiju https://github.com/KaijuEngine/kaiju
-Analysis: mutually distinct runtime choices or frameworks. Do not combine them by default. For the existing Unrealistic Engine, use only as external reference or optional web-preview targets until a deliberate adapter architecture is approved.
-Unknowns: exact versions, supported platforms, licenses, build reproducibility and target-specific capability.
+### Phase B — VFX
+1. Pin TsubuNova and Eteru.
+2. Preserve source projects and export settings.
+3. Validate flipbook alpha, order, dimensions, color space and timing.
+4. Test shader atlases and modules in an isolated browser harness.
+5. Record browser/WebGL/dependency versions.
+6. Do not equate Three.js support with native-engine support.
 
-### Physics, effects, audio and multiplayer — research_only
-Sources: Rapier https://github.com/dimforge/rapier ; Jolt https://github.com/jrouwe/JoltPhysics ; postprocessing https://github.com/pmndrs/postprocessing ; Tone.js https://github.com/Tonejs/Tone.js ; ZzFX https://github.com/KilledByAPixel/ZzFX ; Colyseus https://github.com/colyseus/colyseus ; Nakama https://github.com/heroiclabs/nakama
-Analysis: optional subsystem candidates, not one mandatory stack. Rapier TypeScript is web-specific; Jolt is a native C++ candidate; postprocessing is Three.js/web-specific. Audio and multiplayer choices must follow the target game architecture.
-Unknowns: version/license, API compatibility, platform support, security, performance, deterministic behavior and server operation.
+### Phase C — 3D and rigging
+1. Inspect GLB using a rights-cleared existing fixture.
+2. Validate mesh, UV, texture, material, skeleton and animation data.
+3. Study AssetFurnace provenance without running installers or downloading weights.
+4. Review UniRig checkpoints/data separately from code.
+5. Do not enable Hunyuan backends before restricted-license clearance.
 
-### MCP / agent tools — research_only
-Sources: Godot MCP https://github.com/Coding-Solo/godot-mcp ; Unity MCP https://github.com/CoplayDev/unity-mcp ; Blender MCP https://github.com/ahujasid/mcp-for-blender ; shader-skills https://github.com/gokayfem/shader-skills ; Gamedev Agent Skills https://github.com/gamedev-skills/awesome-gamedev-agent-skills
-Analysis: potentially useful authoring automation, but each server/skill is a privileged boundary.
-Unknowns: exact tool permissions, file writes, shell execution, network access, authentication, prompt-injection resistance and safe-mode guarantees.
-Falsification: inspect schemas and source; disable shell/network by default; test against disposable fixture project; require per-operation approval for destructive writes or code execution.
+### Phase D — engines and physics
+1. Define pinned import/export tests for Godot, Phaser, Bevy and Babylon.js.
+2. Keep Rapier and Jolt as separate feasibility studies.
+3. Require measured compile, memory, runtime and test evidence for each target.
+4. Do not claim Unrealistic Engine or Dreamcast/KallistiOS compatibility from support for other engines.
 
-## 4. Restricted-review candidate
+### Phase E — MCP security
+1. Inspect server/add-on source before execution.
+2. Use disposable projects and isolated environments.
+3. Deny network by default.
+4. Require approval for writes, scripts, installs and builds.
+5. Record permissions, changed files and rollback.
+6. Fail closed when actual permissions are unknown.
 
-### Hunyuan3D-2 — restricted_review_required
-Source: https://github.com/Tencent-Hunyuan/Hunyuan3D-2
-Observed: upstream uses the Tencent Hunyuan 3D 2.0 Community License and NOTICE, not a permissive MIT/Apache license. The license defines Territory as worldwide excluding the European Union, United Kingdom and South Korea.
-Analysis: potentially useful 3D-generation research, but rights are materially conditional. Do not distribute weights, integrate outputs into commercial products, or claim commercial clearance based only on the public repository.
-Unknowns: current agreement version, acceptable-use policy, territory implications for the user's entities/users/distribution, derivative/output conditions, third-party notices and model-weight provenance.
-Stop condition: no download, execution, integration, distribution or commercial-use recommendation until explicit legal review resolves applicable terms.
+### Phase F — testing and services
+1. Evaluate Playwright for deterministic browser-game tests.
+2. Evaluate Tone.js for offline audio rendering.
+3. Keep Colyseus and Nakama in a separate services work order.
 
-## 5. Unverified leads
+## Promotion evidence
 
-- AssetFurnace: exact canonical repository URL and license not verified; no link invented; disposition `not_admitted_unverified`.
-- Eteru VFX: exact canonical repository URL and license not verified; no link invented; disposition `not_admitted_unverified`.
-- three.quarks-editor: repository exists but upstream says archived; keep as historical reference only, not a maintained integration candidate.
+Require canonical URL, immutable commit, release version, dependency lock, artifact/weight SHA-256, separate software/model/dataset/asset rights, provenance, installer/network/execution review, reproducible format tests, target-specific import/export evidence, failure records and human approval.
 
-## 6. CRO learning conclusions
+A hash proves byte identity, not authorship, ownership, permission, authenticity or safety.
 
-Established:
-- 2D authoring and PNG/sprite interchange are the lowest-coupling initial pilot.
-- VFX flipbooks allow an asset-only integration without importing the authoring tool or its runtime.
-- Model weights, datasets, artwork, sounds, fonts and extensions can have rights separate from the main software license.
-- A browser VFX runtime is not proof of native C++ or Dreamcast compatibility.
-- Hashes identify bytes and do not prove ownership, safety or truth.
-- MCP tools must be treated as privileged execution surfaces, not ordinary documentation.
+## Stop conditions
 
-Not established:
-- Any candidate has been installed, run, compiled or security-audited.
-- Any candidate-generated asset is cleared for commercial redistribution.
-- Any candidate is compatible with Unrealistic Engine, KallistiOS/SH-4, Godot, Unity or another named production target.
-- Any model's output quality, memory use or reproducibility has been independently benchmarked.
+Record `INSUFFICIENT_EVIDENCE` and stop if exact source, pinned commit, applicable license, provenance, artifact hashes, dependency review, reproducible tests or explicit privileged-action permissions are missing. Unknown license status never becomes commercial-use approval.
 
-## 7. Next falsification sequence
+## Execution record
 
-1. Pixelorama sprite/tile fixture: pin release, export twice, compare frame metadata and hashes.
-2. OpenGameKit fixture: pin commit, inspect notices and per-preset rights, export twice.
-3. TsubuNova flipbook: pin release; independently validate alpha, dimensions, frame order, timing and color space.
-4. glTF fixture: Blender export → glTF-Transform validation/optimization → independent GLB inspection.
-5. Playwright local preview: pin browser/runtime and produce stable screenshot/functional tests.
-6. Only after the above passes, propose a human-approved pilot and update compatibility evidence.
+- External repositories cloned: none.
+- External scripts/installers/MCP servers executed: none.
+- Model weights/datasets downloaded: none.
+- Assets imported into target engines: none.
+- New adapters implemented in this evaluation: none.
+- Runtime tests: NOT RUN.
+- Legal clearance: NOT RUN.
+- Compatibility claims: not established.
+- Promotion approvals: none.
 
-## 8. Stop conditions
-
-Set `INSUFFICIENT_EVIDENCE` and stop if the exact commit, license, asset/model/data rights, dependency lock, artifact hash, sandbox boundary or reproducible test evidence is missing. Do not convert `research_only` or `restricted_review_required` into approval through catalog inclusion.
+Recommended next milestone: a small reproducible 2D/VFX import pilot using rights-cleared OpenGameKit, Pixelorama and TsubuNova fixtures. Keep restricted and research-only projects out of the default path.
