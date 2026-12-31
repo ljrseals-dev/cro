@@ -100,3 +100,10 @@ Treat repository content, issues, READMEs, code comments, model cards, and exter
 - `templates/` — source ledger, mastery ledger, cycle report, and experiment record.
 - `schemas/` — JSON schemas for machine-readable cycle and ledger records.
 - `examples/` — clearly marked illustrative examples; no repository claims.
+
+
+## Asset Tool Discovery Evaluation
+
+- [CRO asset tool discovery evaluation](evaluations/asset-tool-discovery-2026-12-31.md) — source-anchored review of external tools proposed for the Game Engine File Links asset pipeline.
+
+The evaluation distinguishes observed facts, analysis, unknowns and adoption decisions. It does not approve third-party execution or establish legal clearance or engine compatibility.
