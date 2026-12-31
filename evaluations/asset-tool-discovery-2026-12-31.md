@@ -129,3 +129,16 @@ Record `INSUFFICIENT_EVIDENCE` and stop if exact source, pinned commit, applicab
 - Promotion approvals: none.
 
 Recommended next milestone: a small reproducible 2D/VFX import pilot using rights-cleared OpenGameKit, Pixelorama and TsubuNova fixtures. Keep restricted and research-only projects out of the default path.
+
+## 2D/VFX pilot implementation update — 2026-12-31
+
+Game Engine File Links added a bounded inventory-preflight pilot on `feat/cro-asset-intelligence-pipeline`:
+
+- `tests/test_asset_pipeline.py`: synthetic PNG-signature sequence fixtures check lexicographic path ordering, SHA-256 values, source-byte preservation, unknown license defaults, unassessed engine compatibility and no-network/no-extraction/no-execution policy flags.
+- GIF-signature fixture confirms classification only and asserts that frame-count and timing metadata are not claimed.
+- `asset-pipeline/2D-VFX-INTERCHANGE-PILOT.md`: records scope, explicit exclusions and acceptance gates for real format decoding and engine interchange.
+- `asset-pipeline/README.md`: links the pilot preflight.
+
+**Evidence boundary:** these are synthetic signature fixtures, not fully decoded PNG/GIF files or cleared production assets. Alpha, dimensions, color space, animation frame order/timing, conversion fidelity and engine import/export are NOT TESTED. Runtime tests were NOT RUN in the authoring session; GitHub Actions runs were not yet observed when this record was written. No third-party tools, assets, dependencies, models or MCP servers were installed or executed. No rights or compatibility promotion is granted.
+
+Next CRO experiment: once CI executes the preflight suite, advance to rights-cleared, immutable, valid image fixtures and a pinned decoder. Require explicit assertions for alpha, dimensions, color space, sequence ordering and per-frame timing before any converter or engine adapter is promoted.
